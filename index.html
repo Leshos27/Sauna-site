@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Парься по-царски» — VIP-сауна с бассейном в Гольяново, круглосуточно</title>
+<meta name="claude:search" content="Одностраничный сайт сауны в тёмных тонах копчёного дерева: анимированный пар, веник на колышке, деревянная шайка с ковшом и кнопка «Поддать пару». Залы, цены, акции, калькулятор стоимости и блок онлайн-записи. Шаблон лендинга для бани или SPA.">
+<meta name="description" content="Два зала до 25 гостей: русская финская парная и турецкий хаммам, бассейн с джакузи, банщик и веники. Уральская ул., 19к1. От 1900 ₽ в час.">
+<meta property="og:title" content="«Парься по-царски» — VIP-сауна в Гольяново">
+<meta property="og:description" content="Русский и турецкий залы с бассейном, банщик, веники, кухня. Круглосуточно, от 1900 ₽ в час.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a120d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 26h36l-4 30H18z' fill='%23b0703f'/%3E%3Cpath d='M12 30h40M14 48h36' stroke='%23e8c79a' stroke-width='3'/%3E%3Cpath d='M24 20c0-6 6-6 6-12M34 20c0-6 6-6 6-12' stroke='%23efe5d6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className+=" js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" is-intro");</script>
+</head>
+<body>
+<!-- Интро: проход сквозь пар -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introCanvas"></canvas>
+  <p class="intro__title"><span>Парься</span> <em>по-царски</em></p>
+  <p class="intro__hint">Нажмите, чтобы пропустить</p>
+</div>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<!-- Термометр: прогресс прокрутки страницы -->
+<div class="thermo" aria-hidden="true">
+  <div class="thermo__tube"><div class="thermo__mercury"></div></div>
+  <div class="thermo__bulb"></div>
+  <div class="thermo__val"><span id="thermoVal">40</span>°</div>
+</div>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="«Парься по-царски», на главную">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 16h24l-3 20H11z" fill="#b0703f"/><path d="M7 19h26M9 31h22" stroke="#e8c79a" stroke-width="2"/><path d="M16 12c0-4 4-4 4-8M23 12c0-4 4-4 4-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span>Парься по-царски</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Разделы">
+      <a href="#halls">Залы</a>
+      <a href="#prices">Цены</a>
+      <a href="#promo">Акции</a>
+      <a href="#steam">Парение</a>
+      <a href="#visit">Как добраться</a>
+    </nav>
+    <a class="btn btn--ember nav__cta" href="#booking">Забронировать зал</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <canvas class="steam" id="heroSteam" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">Гольяново · Щёлковская · круглосуточно</p>
+      <h1>VIP-сауна с бассейном в&nbsp;Гольяново</h1>
+      <p class="hero__lead">Русский и турецкий залы до 25 гостей, банщик с вениками, кухня и караоке. Утром по будням от 1900&nbsp;₽ в час.</p>
+      <div class="hero__actions">
+        <a class="btn btn--ember btn--lg" href="#booking">Забронировать зал</a>
+        <button class="btn btn--ghost" id="splashBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z" fill="currentColor"/></svg>
+          Поддать пару
+        </button>
+      </div>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <!-- деревянная полка -->
+      <div class="scene__bench"></div>
+      <!-- веник на колышке -->
+      <div class="venik-wrap">
+        <div class="peg"></div>
+        <svg class="venik" id="venikHero" viewBox="0 0 200 360"></svg>
+      </div>
+      <!-- камни каменки -->
+      <svg class="stones" viewBox="0 0 260 120">
+        <defs>
+          <radialGradient id="ember" cx="50%" cy="80%" r="70%">
+            <stop offset="0" stop-color="#ff8a3d" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="stones__glow" cx="130" cy="100" rx="130" ry="40" fill="url(#ember)"/>
+        <g fill="#3a302b" stroke="#1a120d" stroke-width="2">
+          <ellipse cx="60" cy="88" rx="42" ry="26"/><ellipse cx="128" cy="92" rx="48" ry="28" fill="#463a33"/>
+          <ellipse cx="200" cy="90" rx="44" ry="25"/><ellipse cx="95" cy="62" rx="36" ry="22" fill="#4e423a"/>
+          <ellipse cx="165" cy="62" rx="38" ry="22" fill="#3f342e"/><ellipse cx="130" cy="40" rx="30" ry="18" fill="#54473e"/>
+        </g>
+      </svg>
+      <!-- шайка с ковшом -->
+      <svg class="bucket" viewBox="0 0 260 240">
+        <defs>
+          <linearGradient id="wood" x1="0" x2="1">
+            <stop offset="0" stop-color="#7a4a28"/><stop offset=".5" stop-color="#b0703f"/><stop offset="1" stop-color="#6e4224"/>
+          </linearGradient>
+          <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#9fd3d6"/><stop offset="1" stop-color="#3d7f86"/>
+          </linearGradient>
+        </defs>
+        <g class="ladle" id="ladle">
+          <path d="M150 70 L250 6" stroke="#8a5530" stroke-width="10" stroke-linecap="round"/>
+          <path d="M120 60 q30 -6 46 14 q-6 26 -36 26 q-22 -4 -10 -40z" fill="#9c6135" stroke="#4a2c17" stroke-width="3"/>
+        </g>
+        <path d="M40 80 H220 L200 220 H60 Z" fill="url(#wood)" stroke="#3b2414" stroke-width="3"/>
+        <ellipse cx="130" cy="80" rx="90" ry="18" fill="#4a2c17"/>
+        <ellipse class="bucket__water" cx="130" cy="84" rx="80" ry="13" fill="url(#water)"/>
+        <g stroke="#3b2414" stroke-width="2" opacity=".55">
+          <path d="M70 92 L82 218"/><path d="M100 96 L106 220"/><path d="M130 98 V220"/><path d="M160 96 L154 220"/><path d="M190 92 L178 218"/>
+        </g>
+        <path d="M44 110 H216" stroke="#c9a46a" stroke-width="7"/><path d="M54 190 H206" stroke="#c9a46a" stroke-width="7"/>
+        <path d="M44 110 H216 M54 190 H206" stroke="#6b5532" stroke-width="1.5" transform="translate(0 3)"/>
+        <rect x="26" y="70" width="22" height="26" rx="4" fill="#8a5530" stroke="#3b2414" stroke-width="3"/>
+        <rect x="212" y="70" width="22" height="26" rx="4" fill="#8a5530" stroke="#3b2414" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#visit" aria-label="Листать вниз"><span></span></a>
+</section>
+
+<!-- 2. ГДЕ МЫ -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2 class="visually-hidden">Адрес и часы работы</h2>
+    <p class="eyebrow">Ждём вас 24 часа, 7 дней в неделю</p>
+    <p class="visit__big">Уральская<br>улица, <em>19к1</em></p>
+    <div class="visit__grid">
+      <div class="visit__item">
+        <h3>Метро</h3>
+        <p>Щёлковская и Первомайская, дальше пешком или на такси.</p>
+      </div>
+      <div class="visit__item">
+        <h3>Часы</h3>
+        <p>Круглосуточно, без выходных. Праздники тоже работаем.</p>
+      </div>
+      <div class="visit__item">
+        <h3>Телефоны</h3>
+        <p class="phones" data-phones></p>
+      </div>
+      <div class="visit__item visit__actions">
+        <a class="btn btn--ember" data-map href="#" target="_blank" rel="noopener">Построить маршрут</a>
+        <a class="link" data-taxi href="#" target="_blank" rel="noopener">Вызвать такси</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ЗАЛЫ -->
+<section class="halls" id="halls">
+  <div class="wrap">
+    <h2>Два зала с бассейном</h2>
+    <p class="lead">В каждом зале свой бассейн с эффектом джакузи, бар, банкетный стол, караоке и кальян. Компания до 25 человек.</p>
+    <div class="halls__grid">
+      <article class="hall">
+        <div class="hall__art hall__art--ru" aria-hidden="true">
+          <canvas class="steam steam--mini"></canvas>
+          <svg viewBox="0 0 400 260" class="hall__svg">
+            <!-- срубовая стена -->
+            <g>
+              <rect width="400" height="260" fill="#5a3820"/>
+              <g fill="#7a4d2c" stroke="#3b2414" stroke-width="2">
+                <rect x="-10" y="6" width="420" height="34" rx="17"/><rect x="-10" y="44" width="420" height="34" rx="17"/>
+                <rect x="-10" y="82" width="420" height="34" rx="17"/><rect x="-10" y="120" width="420" height="34" rx="17"/>
+                <rect x="-10" y="158" width="420" height="34" rx="17"/>
+              </g>
+            </g>
+            <!-- полок -->
+            <rect x="0" y="196" width="400" height="18" fill="#c99a62"/><rect x="0" y="214" width="400" height="46" fill="#a97a46"/>
+            <!-- печь -->
+            <rect x="290" y="110" width="80" height="100" rx="6" fill="#2b2522" stroke="#14100e" stroke-width="3"/>
+            <rect x="304" y="160" width="52" height="30" rx="4" fill="#ff7a2f" class="flicker"/>
+            <g fill="#4e423a"><circle cx="305" cy="108" r="12"/><circle cx="328" cy="102" r="14"/><circle cx="352" cy="108" r="12"/></g>
+            <!-- веники на стене -->
+            <g class="sway" style="transform-origin:70px 60px"><path d="M70 60 v30" stroke="#6b4a2a" stroke-width="5"/><ellipse cx="70" cy="120" rx="26" ry="38" fill="#5f7a3a"/><ellipse cx="64" cy="112" rx="14" ry="24" fill="#7f9b4f"/></g>
+            <g class="sway sway--slow" style="transform-origin:130px 60px"><path d="M130 60 v30" stroke="#6b4a2a" stroke-width="5"/><ellipse cx="130" cy="120" rx="26" ry="38" fill="#4d6630"/><ellipse cx="136" cy="114" rx="14" ry="24" fill="#6c8a42"/></g>
+            <!-- шайка -->
+            <path d="M190 172 h60 l-6 28 h-48z" fill="#b0703f" stroke="#3b2414" stroke-width="2"/><path d="M190 180 h60" stroke="#c9a46a" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="hall__body">
+          <p class="eyebrow">Русский зал</p>
+          <h3>Финская парная и берёзовый дух</h3>
+          <ul class="ticks">
+            <li>Финская парная на 5 человек</li>
+            <li>Бассейн с эффектом джакузи</li>
+            <li>Банкетный зал и комната отдыха</li>
+            <li>Караоке, кальян, бар</li>
+          </ul>
+          <div class="hall__foot">
+            <p class="price">2600–3700 <span>₽ / час</span></p>
+            <p class="cap">до 25 гостей</p>
+          </div>
+          <a class="btn btn--line" href="#booking" data-hall="Русский">Забронировать зал</a>
+        </div>
+      </article>
+
+      <article class="hall">
+        <div class="hall__art hall__art--tr" aria-hidden="true">
+          <canvas class="steam steam--mini"></canvas>
+          <svg viewBox="0 0 400 260" class="hall__svg">
+            <rect width="400" height="260" fill="#2f5a5c"/>
+            <!-- купол -->
+            <path d="M40 260 V120 a160 110 0 0 1 320 0 V260z" fill="#e9dfcf"/>
+            <g fill="#2f5a5c" opacity=".9">
+              <circle cx="140" cy="70" r="5"/><circle cx="200" cy="56" r="6"/><circle cx="260" cy="70" r="5"/>
+              <circle cx="110" cy="100" r="4"/><circle cx="170" cy="88" r="4"/><circle cx="230" cy="88" r="4"/><circle cx="290" cy="100" r="4"/>
+            </g>
+            <!-- ниши-арки -->
+            <g fill="#cfc2ad"><path d="M80 260 V170 a30 30 0 0 1 60 0 V260z"/><path d="M260 260 V170 a30 30 0 0 1 60 0 V260z"/></g>
+            <!-- тёплый камень (гёбек-таши) -->
+            <path d="M120 220 h160 v40 h-160z" fill="#bfb19a"/><path d="M110 210 h180 v12 h-180z" fill="#d8ccb6"/>
+            <!-- узор плитки -->
+            <g stroke="#2f5a5c" stroke-width="2" fill="none" opacity=".6">
+              <path d="M150 140 l20 -20 l20 20 l-20 20z"/><path d="M190 140 l20 -20 l20 20 l-20 20z"/><path d="M230 140 l20 -20 l20 20 l-20 20z"/>
+            </g>
+            <!-- медная чаша -->
+            <ellipse cx="200" cy="206" rx="26" ry="8" fill="#c57b3e"/><path d="M174 206 q26 22 52 0" fill="#a7622c"/>
+          </svg>
+        </div>
+        <div class="hall__body">
+          <p class="eyebrow">Турецкий зал</p>
+          <h3>Хаммам, мягкий пар и мрамор</h3>
+          <ul class="ticks">
+            <li>Хаммам на 8 человек</li>
+            <li>Бассейн с эффектом джакузи</li>
+            <li>Две комнаты отдыха и банкетный зал</li>
+            <li>Караоке, кальян, бар</li>
+          </ul>
+          <div class="hall__foot">
+            <p class="price">2600–3700 <span>₽ / час</span></p>
+            <p class="cap">до 25 гостей</p>
+          </div>
+          <a class="btn btn--line" href="#booking" data-hall="Турецкий">Забронировать зал</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ЦЕНЫ -->
+<section class="prices" id="prices">
+  <canvas class="steam" data-steam aria-hidden="true"></canvas>
+  <div class="wrap prices__grid">
+    <div>
+      <h2>Цены «Золотые часы»</h2>
+      <p class="lead">Любой зал утром и днём дешевле. Цена за час на компанию до 7 человек, праздничные дни не входят.</p>
+      <p class="note">Каждый гость сверх семи — +200&nbsp;₽ в час. Дети до 14 лет с родителями бесплатно.</p>
+    </div>
+    <div class="tariffs">
+      <div class="tariff">
+        <p class="tariff__when">Будни<br><span>7:00 — 16:00</span></p>
+        <p class="tariff__price"><b>1900</b> ₽ / час</p>
+      </div>
+      <div class="tariff">
+        <p class="tariff__when">Выходные<br><span>7:00 — 14:00</span></p>
+        <p class="tariff__price"><b>2200</b> ₽ / час</p>
+      </div>
+      <div class="tariff tariff--muted">
+        <p class="tariff__when">Вечер и ночь<br><span>в остальное время</span></p>
+        <p class="tariff__price"><b>2600–3700</b> ₽ / час</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. АКЦИИ -->
+<section class="promo" id="promo">
+  <div class="wrap">
+    <h2>Акции и подарочные часы</h2>
+    <p class="lead">Акции не суммируются, кроме акции для именинников и для защитников.</p>
+    <div class="promo__grid">
+      <article class="card card--gold">
+        <p class="card__tag">День рождения</p>
+        <h3>Час за 900 ₽ и колонка в подарок</h3>
+        <p>При оплате от трёх часов. За 10 дней до и 15 дней после праздника, с оригиналом паспорта.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Вт и ср</p>
+        <h3>«Фантастическая четвёрка»</h3>
+        <p>Оплатите 2 часа с 12:00 до 14:00, ещё два часа до 16:00 дарим.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">7 + 2</p>
+        <h3>Два часа в подарок</h3>
+        <p>При единовременной оплате семи часов.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">5 + 1</p>
+        <h3>Шестой час бесплатно</h3>
+        <p>При единовременной оплате пяти часов.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">−50%</p>
+        <h3>Скидка на четвёртый час</h3>
+        <p>При единовременной оплате трёх часов.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Защитникам</p>
+        <h3>Час и колонка в подарок</h3>
+        <p>Действует вместе с любой другой акцией.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Парение</p>
+        <h3>Чайник чая к двум сеансам</h3>
+        <p>Закажите два сеанса парения вениками, чай заварим за наш счёт.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">С детьми</p>
+        <h3>Дети до 14 лет бесплатно</h3>
+        <p>Для малышей до 6 лет есть сухой бассейн с шариками.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ПАРЕНИЕ И УСЛУГИ -->
+<section class="steamsec" id="steam">
+  <canvas class="steam" data-steam aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Парение с банщиком</h2>
+    <p class="lead">Профессиональный банщик подберёт веник и вид парения, а после — обёртывание, массаж или ароматерапия.</p>
+    <div class="veniki">
+      <button class="venik-card is-active" type="button" data-leaf="birch" aria-pressed="true">
+        <svg viewBox="0 0 120 160" aria-hidden="true" class="leaf leaf--birch">
+          <path d="M60 150 V92" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 96 C20 86 14 40 60 8 C106 40 100 86 60 96Z" fill="#7d9a45"/>
+          <path d="M60 96 V18 M60 70 l-22 -14 M60 70 l22 -14 M60 50 l-18 -12 M60 50 l18 -12" stroke="#4f6a26" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="venik-card__name">Берёзовый</span>
+        <span class="venik-card__text">Мягкий и душистый, хорош для первого парения и для кожи.</span>
+      </button>
+      <button class="venik-card" type="button" data-leaf="oak" aria-pressed="false">
+        <svg viewBox="0 0 120 160" aria-hidden="true" class="leaf leaf--oak">
+          <path d="M60 150 V108" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 110 C44 108 46 96 36 94 C24 92 28 80 38 78 C24 74 22 62 34 60 C24 54 28 40 40 42 C34 30 44 18 54 26 C54 14 66 14 66 26 C76 18 86 30 80 42 C92 40 96 54 86 60 C98 62 96 74 82 78 C92 80 96 92 84 94 C74 96 76 108 60 110Z" fill="#5c6f2e"/>
+          <path d="M60 108 V24 M60 80 l-18 -6 M60 80 l18 -6 M60 58 l-16 -8 M60 58 l16 -8" stroke="#3b4a1c" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="venik-card__name">Дубовый</span>
+        <span class="venik-card__text">Плотный и упругий, держит жар и подходит для сильного пара.</span>
+      </button>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c46a3a"/><path d="M20 30a5 5 0 0 0 5 4" stroke="#efe5d6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3>Уход за телом</h3>
+        <p>Обёртывания, SPA-терапия, ароматерапия, оздоровительный массаж, ароматы для парной.</p>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22h32a16 16 0 0 1-32 0z" fill="#b0703f"/><path d="M16 14c0-4 4-4 4-8M26 14c0-4 4-4 4-8" stroke="#efe5d6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 40h36" stroke="#c9a46a" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Кухня и чай</h3>
+        <p>Домашняя, русская и европейская кухня. Соки, вода, чайные церемонии.</p>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="16" height="26" rx="8" fill="#6f7f4a"/><path d="M10 22a14 14 0 0 0 28 0M24 36v8M16 44h16" stroke="#efe5d6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Отдых компанией</h3>
+        <p>Караоке, аудио- и видеотехника, шоу-программы, настольные игры бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ЗАПИСЬ -->
+<section class="booking" id="booking">
+  <canvas class="steam" id="bookingSteam" aria-hidden="true"></canvas>
+  <div class="wrap booking__grid">
+    <div class="booking__intro">
+      <h2>Онлайн-запись на сеанс</h2>
+      <p class="lead">Выберите зал, день и время. Бронь подтверждается после 100% оплаты, удобно через СБП.</p>
+      <p class="phones phones--big" data-phones></p>
+    </div>
+
+    <div class="booking__box">
+      <!-- Сюда встраивается виджет онлайн-записи из config.js -->
+      <div id="bookingWidget" class="booking__widget" hidden></div>
+
+      <form class="calc" id="calc" novalidate>
+        <p class="calc__title">Рассчитайте стоимость</p>
+        <fieldset class="seg">
+          <legend>Зал</legend>
+          <label><input type="radio" name="hall" value="Русский" checked><span>Русский</span></label>
+          <label><input type="radio" name="hall" value="Турецкий"><span>Турецкий</span></label>
+        </fieldset>
+        <div class="calc__row">
+          <label class="field">День
+            <select name="day">
+              <option value="weekday">Будни, 7:00–16:00</option>
+              <option value="weekend">Выходные, 7:00–14:00</option>
+              <option value="evening">Вечер, ночь, праздники</option>
+            </select>
+          </label>
+        </div>
+        <div class="calc__row calc__row--2">
+          <label class="field">Часов
+            <span class="stepper"><button type="button" data-step="hours:-1" aria-label="Меньше часов">−</button><output name="hours">3</output><button type="button" data-step="hours:1" aria-label="Больше часов">+</button></span>
+          </label>
+          <label class="field">Гостей
+            <span class="stepper"><button type="button" data-step="guests:-1" aria-label="Меньше гостей">−</button><output name="guests">6</output><button type="button" data-step="guests:1" aria-label="Больше гостей">+</button></span>
+          </label>
+        </div>
+        <div class="calc__total">
+          <span>Ориентировочно</span>
+          <b id="calcTotal">5 700 ₽</b>
+          <small id="calcNote">3 часа × 1900 ₽</small>
+        </div>
+        <a class="btn btn--ember btn--lg btn--block" id="calcCall" href="#">Забронировать зал</a>
+        <p class="calc__hint">Итог подтвердит администратор: в нём учитываются акции и праздничные дни.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 8. УСЛОВИЯ -->
+<section class="rules" id="rules">
+  <div class="wrap rules__grid">
+    <div>
+      <h2>Условия посещения</h2>
+      <p class="lead">Коротко о том, что важно знать до визита.</p>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary>Бронирование и оплата</summary>
+        <p>Зал бронируется только при 100% оплате. Оплатить можно онлайн через СБП, подробности расскажет администратор по телефону.</p>
+      </details>
+      <details>
+        <summary>Компании от 10 человек</summary>
+        <p>Цена за час рассчитана на компанию до 7 человек. За каждого гостя сверх семи — +200 ₽ в час. Максимум в зале — 25 гостей.</p>
+      </details>
+      <details>
+        <summary>Гости с детьми</summary>
+        <p>Дети до 14 лет вместе с родителями проходят бесплатно. Для малышей до 6 лет есть сухой бассейн с шариками.</p>
+      </details>
+      <details>
+        <summary>Как работают акции</summary>
+        <p>Акции между собой не суммируются. Исключения: акция для именинников и акция для защитников. На праздничные дни «Золотые часы» не распространяются.</p>
+      </details>
+      <details>
+        <summary>Бассейн и здоровье</summary>
+        <p>Правила бассейна и противопоказания к посещению сауны уточните у администратора перед визитом.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <canvas class="steam" data-steam aria-hidden="true"></canvas>
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__brand">Парься по-царски</p>
+      <p>Москва, ВАО, Уральская ул., 19к1<br>Круглосуточно</p>
+      <p class="phones" data-phones></p>
+    </div>
+    <div>
+      <p class="foot__h">Другие наши сауны</p>
+      <p>Перовская ул., 61/2с1<br><a class="link" href="tel:+74957978946">+7 (495) 797-89-46</a></p>
+      <p>6-я Парковая ул., 21<br><a class="link" href="tel:+74993675928">+7 (499) 367-59-28</a></p>
+    </div>
+    <div class="foot__end">
+      <a class="btn btn--ember" href="#booking">Забронировать зал</a>
+      <p class="foot__small">Иллюстрации и анимации нарисованы для этого сайта.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Нижняя панель на телефоне -->
+<div class="phonebar">
+  <a class="btn btn--ghost" data-call href="#">Позвонить</a>
+  <a class="btn btn--ember" href="#booking">Забронировать зал</a>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>
