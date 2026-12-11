@@ -305,3 +305,7 @@ p{margin:0}
 .is-intro main,.is-intro .nav{transform:scale(1.14);filter:blur(10px) brightness(1.3)}
 .is-intro .hero__text>*{animation-play-state:paused}
 .is-intro .thermo{opacity:0}
+
+/* обычная стрелка над текстом, «рука» над кликабельным */
+html,body{cursor:default}
+a,button,summary,label,select,[role=button]{cursor:pointer}
