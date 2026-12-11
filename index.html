@@ -9,7 +9,7 @@
 <meta property="og:title" content="«Парься по-царски» — VIP-сауна в Гольяново">
 <meta property="og:description" content="Русский и турецкий залы с бассейном, банщик, веники, кухня. Круглосуточно, от 1900 ₽ в час.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1a120d">
+<meta name="theme-color" content="#1d3329">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 26h36l-4 30H18z' fill='%23b0703f'/%3E%3Cpath d='M12 30h40M14 48h36' stroke='%23e8c79a' stroke-width='3'/%3E%3Cpath d='M24 20c0-6 6-6 6-12M34 20c0-6 6-6 6-12' stroke='%23efe5d6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,7 @@
       <a href="#prices">Цены</a>
       <a href="#promo">Акции</a>
       <a href="#steam">Парение</a>
+      <a href="#food" class="nav__food">Еда и меню</a>
       <a href="#visit">Как добраться</a>
     </nav>
     <a class="btn btn--ember nav__cta" href="#booking">Забронировать зал</a>
@@ -159,8 +160,7 @@
     <div class="halls__grid">
       <article class="hall">
         <div class="hall__art hall__art--ru" aria-hidden="true">
-          <canvas class="steam steam--mini"></canvas>
-          <svg viewBox="0 0 400 260" class="hall__svg">
+                    <svg viewBox="0 0 400 260" class="hall__svg">
             <!-- срубовая стена -->
             <g>
               <rect width="400" height="260" fill="#5a3820"/>
@@ -202,8 +202,7 @@
 
       <article class="hall">
         <div class="hall__art hall__art--tr" aria-hidden="true">
-          <canvas class="steam steam--mini"></canvas>
-          <svg viewBox="0 0 400 260" class="hall__svg">
+                    <svg viewBox="0 0 400 260" class="hall__svg">
             <rect width="400" height="260" fill="#2f5a5c"/>
             <!-- купол -->
             <path d="M40 260 V120 a160 110 0 0 1 320 0 V260z" fill="#e9dfcf"/>
@@ -245,7 +244,6 @@
 
 <!-- 4. ЦЕНЫ -->
 <section class="prices" id="prices">
-  <canvas class="steam" data-steam aria-hidden="true"></canvas>
   <div class="wrap prices__grid">
     <div>
       <h2>Цены «Золотые часы»</h2>
@@ -321,7 +319,6 @@
 
 <!-- 6. ПАРЕНИЕ И УСЛУГИ -->
 <section class="steamsec" id="steam">
-  <canvas class="steam" data-steam aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Парение с банщиком</h2>
     <p class="lead">Профессиональный банщик подберёт веник и вид парения, а после — обёртывание, массаж или ароматерапия.</p>
@@ -366,9 +363,42 @@
   </div>
 </section>
 
-<!-- 7. ЗАПИСЬ -->
+<!-- 7. ЕДА И МЕНЮ (заготовка: сюда вставляется меню) -->
+<section class="food" id="food">
+  <div class="wrap">
+    <h2>Кухня и меню</h2>
+    <p class="lead">Здесь скоро появится меню с ценами. Готовим домашнюю, русскую и европейскую кухню, к столу чай, соки и вода.</p>
+    <div class="food__grid">
+      <article class="dish">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1e3329" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h48v6c0 12-10 20-24 20S8 46 8 34z"/><path d="M4 28h56M26 22c0-4 4-4 4-8M34 22c0-4 4-4 4-8"/><path d="M8 34H2M56 34h6"/></svg>
+        <h3>Домашняя кухня</h3>
+        <p>Горячие блюда и супы, как дома.</p>
+        <span class="dish__soon">Меню скоро</span>
+      </article>
+      <article class="dish">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1e3329" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="40" rx="26" ry="10"/><path d="M18 36c0-6 6-8 8-4c2-6 10-6 12 0c2-4 8-2 8 4"/><path d="M22 30c-2-4 2-6 4-4M36 28c0-4 4-4 6-2"/></svg>
+        <h3>Русская кухня</h3>
+        <p>Пельмени, соленья, закуски к столу.</p>
+        <span class="dish__soon">Меню скоро</span>
+      </article>
+      <article class="dish">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1e3329" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="18"/><circle cx="32" cy="34" r="10"/><path d="M6 14v14c0 3 2 5 4 5v19M10 14v10M14 14v14c0 3-2 5-4 5M56 14c-4 2-6 8-6 16h6v22"/></svg>
+        <h3>Европейская кухня</h3>
+        <p>Салаты, мясо и рыба, блюда на компанию.</p>
+        <span class="dish__soon">Меню скоро</span>
+      </article>
+      <article class="dish">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1e3329" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4h12M28 4v6h8V4M20 10h24l4 8H16z"/><path d="M16 18c-8 6-8 26 0 34h32c8-8 8-28 0-34"/><path d="M48 32h10v6h-6"/><path d="M22 52l-4 8h28l-4-8"/></svg>
+        <h3>Чай, соки и вода</h3>
+        <p>Чай из самовара, чайные церемонии, морсы и соки.</p>
+        <span class="dish__soon">Меню скоро</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ЗАПИСЬ -->
 <section class="booking" id="booking">
-  <canvas class="steam" id="bookingSteam" aria-hidden="true"></canvas>
   <div class="wrap booking__grid">
     <div class="booking__intro">
       <h2>Онлайн-запись на сеанс</h2>
@@ -416,7 +446,7 @@
   </div>
 </section>
 
-<!-- 8. УСЛОВИЯ -->
+<!-- 9. УСЛОВИЯ -->
 <section class="rules" id="rules">
   <div class="wrap rules__grid">
     <div>
@@ -451,7 +481,6 @@
 </main>
 
 <footer class="foot">
-  <canvas class="steam" data-steam aria-hidden="true"></canvas>
   <div class="wrap foot__grid">
     <div>
       <p class="foot__brand">Парься по-царски</p>

@@ -122,7 +122,7 @@
       r: (o.r || 26) + Math.random() * 44, gr: .3 + Math.random() * .4,
       st: o.stretch || 1,
       life: 0, max: (o.life || 300) + Math.random() * 260,
-      a: (o.a || .3) + Math.random() * .3, ph: Math.random() * 6.28
+      a: (o.a || .3) + Math.random() * (o.av || .3), ph: Math.random() * 6.28
     });
   };
   Steam.prototype.step = function () {
@@ -165,47 +165,12 @@
   var heroCanvas = document.getElementById("heroSteam");
   var stonesEl = document.querySelector(".stones");
   var bucketEl = document.querySelector(".bucket");
-  var hero = new Steam(heroCanvas, {
-    pointer: true,
-    sources: function (e) {
-      var st = relRect(stonesEl, heroCanvas), bu = relRect(bucketEl, heroCanvas);
-      return [
-        { x: st.x + st.w / 2, y: st.y + st.h * .3, w: st.w * .8, rate: .4, power: 1.7, spread: 1.6, r: 18, life: 220, a: .26 },
-        { x: bu.x + bu.w / 2, y: bu.y + bu.h * .32, w: bu.w * .5, rate: .14, power: .8 },
-        { x: e.w / 2, y: e.h + 40, w: e.w * 1.1, rate: .7, power: 1.3, r: 40, a: .25 },
-        /* стелющийся туман: медленные вытянутые полосы */
-        { x: e.w / 2, y: e.h * .78, h: e.h * .35, w: e.w * 1.3, rate: .06, power: .08, stretch: 3.2, vx: .35, r: 70, life: 700, a: .22, spread: .3 }
-      ];
-    }
-  });
+  /* Постоянного пара нет: он появляется только по кнопке «Поддать пару» */
+  var hero = new Steam(heroCanvas, { pointer: true, sources: function () { return []; } });
   engines.push(hero);
 
-  document.querySelectorAll(".hall__art").forEach(function (art) {
-    var cv = art.querySelector("canvas");
-    var e = new Steam(cv, {
-      alpha: .8, pointer: true,
-      sources: function (e) { return [{ x: e.w * .5, y: e.h + 20, w: e.w, rate: .5, power: .9, a: .35 }]; }
-    });
-    engines.push(e);
-  });
-
-  var bc = document.getElementById("bookingSteam");
-  if (bc) engines.push(new Steam(bc, {
-    sources: function (e) { return [
-      { x: e.w * .3, y: e.h + 40, w: e.w * .8, rate: .45, power: 1.1 },
-      { x: e.w * .5, y: e.h * .7, h: e.h * .5, w: e.w * 1.3, rate: .05, power: .06, stretch: 3, vx: .3, r: 80, life: 800, a: .18, spread: .3 }
-    ]; }
-  }));
-  /* пар в тёмных разделах */
-  document.querySelectorAll("canvas[data-steam]").forEach(function (cv) {
-    engines.push(new Steam(cv, { pointer: true, alpha: .85, sources: function (e) { return [
-      { x: e.w * .5, y: e.h + 40, w: e.w * 1.1, rate: .35, power: 1, r: 36 },
-      { x: e.w * .5, y: e.h * .75, h: e.h * .4, w: e.w * 1.3, rate: .04, power: .06, stretch: 3, vx: -.3, r: 80, life: 800, a: .16, spread: .3 }
-    ]; } }));
-  });
-
   if (reduce) engines.forEach(settle);
-  else { engines.forEach(function (e) { for (var i = 0; i < 160; i++) e.step(); }); requestAnimationFrame(loop); }
+  else requestAnimationFrame(loop);
 
   /* ---------- «Поддать пару» ---------- */
   var splashBtn = document.getElementById("splashBtn");
@@ -216,7 +181,7 @@
     setTimeout(function () {
       stonesEl.classList.remove("is-hiss"); void stonesEl.offsetWidth; stonesEl.classList.add("is-hiss");
       var st = relRect(stonesEl, heroCanvas);
-      for (var i = 0; i < 90; i++) hero.spawn(st.x + st.w * (.2 + Math.random() * .6), st.y + st.h * .3, 2.4 + Math.random() * 1.6, { spread: 2.2, r: 34, a: .4 });
+      for (var i = 0; i < 34; i++) hero.spawn(st.x + st.w * (.2 + Math.random() * .6), st.y + st.h * .3, 1.8 + Math.random() * 1.2, { spread: 1.6, r: 22, a: .14, av: .12, life: 170 });
       if (reduce) settle(hero);
     }, 380);
     setTimeout(function () { bucketEl.classList.remove("is-pour"); busy = false; }, 1100);

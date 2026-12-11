@@ -21,13 +21,14 @@
   function make(z) { return { x: (Math.random() - .5) * 3.2, y: (Math.random() - .5) * 2.4, z: z, s: .6 + Math.random() * .9, a: .35 + Math.random() * .5 }; }
   for (var i = 0; i < N; i++) P.push(make(.3 + Math.random() * 3));
 
-  var T = 3600, t0 = performance.now(), done = false;
+  var T = 4800, t0 = performance.now(), done = false;
   var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 
-  function frame(now) {
+  function frame() {
     if (done) return;
+    var now = performance.now();
     var t = Math.min(1, (now - t0) / T);
-    var fly = Math.max(0, (t - .3) / .7);       // фаза «прохода»
+    var fly = Math.max(0, (t - .28) / .72);       // фаза «прохода»
     var speed = .004 + ease(fly) * .06;
     var cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2;
 
@@ -50,13 +51,13 @@
 
     // туннель: в центре открывается «окно» в сайт, края остаются в пару
     if (fly > 0) {
-      var e = Math.pow(fly, 1.7), hole = e * R * 1.4;
+      var e = ease(fly), hole = e * R * 1.5;
       g.globalCompositeOperation = "destination-out";
       g.globalAlpha = 1;
       var h = g.createRadialGradient(cx, cy, hole * .15, cx, cy, Math.max(1, hole));
       h.addColorStop(0, "rgba(0,0,0,1)"); h.addColorStop(.6, "rgba(0,0,0,.85)"); h.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = h; g.fillRect(0, 0, W, H);
-      if (e > .25 && root.className.indexOf("is-intro") >= 0) root.className = root.className.replace(" is-intro", "");
+      if (e > .4 && root.className.indexOf("is-intro") >= 0) root.className = root.className.replace(" is-intro", "");
     }
 
     if (t < 1) requestAnimationFrame(frame); else finish();
