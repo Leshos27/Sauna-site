@@ -3,13 +3,14 @@
  * поменяйте значения здесь и тексты в index.html.
  */
 window.SITE_CONFIG = {
-  name: "Парься по-царски",
+  name: "Ваше название",
   phones: [
-    { label: "+7 (495) 603-79-94", tel: "+74956037994" },
-    { label: "+7 (966) 317-40-17", tel: "+79663174017" }
+    // замените на ваши номера: label — как показывать, tel — для звонка
+    { label: "+7 (XXX) XXX-XX-XX", tel: "" },
+    { label: "+7 (XXX) XXX-XX-XX", tel: "" }
   ],
-  address: "Москва, Уральская ул., 19к1",
-  mapUrl: "https://yandex.ru/maps/?text=" + encodeURIComponent("Москва, Уральская улица, 19к1"),
+  address: "Здесь будет ваш адрес",
+  mapUrl: "https://yandex.ru/maps/",   // ссылка на вашу точку на карте
   taxiUrl: "https://go.yandex/",
 
   /* Цены для калькулятора на сайте */

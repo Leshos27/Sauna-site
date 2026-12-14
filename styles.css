@@ -117,7 +117,7 @@ p{margin:0}
 .visit__item h3{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .visit__actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:center}
 .phones{display:flex;flex-direction:column;gap:6px}
-.phones a{text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums}
+.phones a,.phones span{text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums}
 .phones a:hover{color:var(--ember)}
 
 /* ---------- HALLS ---------- */
@@ -190,7 +190,7 @@ p{margin:0}
 .booking{position:relative;overflow:hidden;padding:120px 0;min-height:100svh;display:flex;align-items:center;background:radial-gradient(90% 60% at 20% 100%,rgba(61,127,134,.28),transparent 60%),var(--soot-2)}
 .booking .steam{z-index:1;opacity:.7}
 .booking__grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.phones--big a{font:600 clamp(28px,3vw,40px)/1.2 var(--serif)}
+.phones--big a,.phones--big span{font:600 clamp(28px,3vw,40px)/1.2 var(--serif)}
 .booking__intro .phones{margin-top:36px}
 .booking__box{background:var(--linen);color:var(--ink);border-radius:var(--r);padding:clamp(24px,3vw,40px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
 .booking__widget{min-height:480px}

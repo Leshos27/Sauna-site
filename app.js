@@ -5,10 +5,10 @@
 
   /* ---------- контакты из config.js ---------- */
   var phones = (C.phones || []).map(function (p) {
-    return '<a href="tel:' + p.tel + '">' + p.label + "</a>";
+    return p.tel ? '<a href="tel:' + p.tel + '">' + p.label + "</a>" : "<span>" + p.label + "</span>";
   }).join("");
   document.querySelectorAll("[data-phones]").forEach(function (el) { el.innerHTML = phones; });
-  var firstTel = C.phones && C.phones[0] ? "tel:" + C.phones[0].tel : "#";
+  var firstTel = C.phones && C.phones[0] && C.phones[0].tel ? "tel:" + C.phones[0].tel : "#booking";
   document.querySelectorAll("[data-call]").forEach(function (el) { el.href = firstTel; });
   document.querySelectorAll("[data-map]").forEach(function (el) { el.href = C.mapUrl || "#"; });
   document.querySelectorAll("[data-taxi]").forEach(function (el) { el.href = C.taxiUrl || "#"; });
