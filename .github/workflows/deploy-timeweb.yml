@@ -1,0 +1,58 @@
+name: Выкладка на демо-домен (Timeweb)
+
+# Выкладывает сайт сауны на демо-домен с образцами (oca-time.ru) по FTP,
+# в отдельную папку /sauna/. Так же устроена выкладка «Мастерской красоты».
+#
+# Настройка (один раз): Settings → Secrets and variables → Actions
+#   Secrets:   TIMEWEB_FTP_HOST      — сервер FTP из панели Timeweb
+#              TIMEWEB_FTP_USER      — логин FTP
+#              TIMEWEB_FTP_PASSWORD  — пароль FTP
+#   Variables: SHOWCASE_ROOT         — папка сайта домена на хостинге, например  oca-time.ru/public_html/
+#              SHOWCASE_FOLDER       — папка этого образца (по умолчанию sauna)
+# Пока секреты не заданы, выкладка пропускается.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: timeweb
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
+      ROOT: ${{ vars.SHOWCASE_ROOT }}
+      FOLDER: ${{ vars.SHOWCASE_FOLDER || 'sauna' }}
+    steps:
+      - name: Проверка настроек
+        id: cfg
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$ROOT" ]; then
+            echo "Секреты TIMEWEB_FTP_* или переменная SHOWCASE_ROOT не заданы — выкладка пропущена."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          case "$ROOT" in */) ;; *) ROOT="$ROOT/";; esac
+          echo "root=$ROOT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+
+      - name: Собрать файлы сайта
+        if: steps.cfg.outputs.skip != 'true'
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js intro.js config.js pattern-dark.svg pattern-light.svg _site/
+
+      - name: Сайт → папка на демо-домене
+        if: steps.cfg.outputs.skip != 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.TIMEWEB_FTP_HOST }}
+          username: ${{ secrets.TIMEWEB_FTP_USER }}
+          password: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
+          local-dir: ./_site/
+          server-dir: ${{ steps.cfg.outputs.root }}${{ env.FOLDER }}/
