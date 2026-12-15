@@ -181,7 +181,7 @@
     setTimeout(function () {
       stonesEl.classList.remove("is-hiss"); void stonesEl.offsetWidth; stonesEl.classList.add("is-hiss");
       var st = relRect(stonesEl, heroCanvas);
-      for (var i = 0; i < 34; i++) hero.spawn(st.x + st.w * (.2 + Math.random() * .6), st.y + st.h * .3, 1.8 + Math.random() * 1.2, { spread: 1.6, r: 22, a: .14, av: .12, life: 170 });
+      for (var i = 0; i < 70; i++) hero.spawn(st.x + st.w * (.1 + Math.random() * .8), st.y + st.h * .3, 1.8 + Math.random() * 1.6, { spread: 2, r: 26, a: .2, av: .16, life: 260 });
       if (reduce) settle(hero);
     }, 380);
     setTimeout(function () { bucketEl.classList.remove("is-pour"); busy = false; }, 1100);
